@@ -36,7 +36,7 @@ uint32_t RsBus::begin(uint32_t bus, uint32_t baud, uint32_t rx_pin, uint32_t tx_
         RsBus::ser_[bus]->setMode(UART_MODE_RS485_HALF_DUPLEX);
         RsBus::ser_[bus]->begin(baud, SERIAL_8N1, rx_pin, tx_pin);
         //gpio_pullup_dis(rx_pin);
-        gpio_pullup_en((gpio_num_t)rx_pin);
+        gpio_pullup_dis((gpio_num_t)rx_pin);
         rsbusMutex[bus] = xSemaphoreCreateMutex(); 
         return 1;
     }
