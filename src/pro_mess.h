@@ -49,6 +49,7 @@ class ProMess{
         static void print(const char* mess, char* txt, uint32_t mask = MPRIO_MAIN);
         static void print(const char* mess, uint8_t* txt, uint32_t mask = MPRIO_MAIN);
         static void print(const char* mess, String stxt, uint32_t mask = MPRIO_MAIN);
+        static void print(const char* mess, ProBuff* src_buff, uint32_t mask = MPRIO_MAIN);
         static void print(const char* mess, int32_t val, uint32_t mask = MPRIO_MAIN);
 
         static void print_ip4(const char* mess, uint8_t* ip, uint32_t mask = MPRIO_MAIN);

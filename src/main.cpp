@@ -86,9 +86,24 @@ void loop() {
     if (i > 20){
       i = 0;
       leds.blink(STATUS_LED, 50);
+      rs485.rec_clear(0);
+      rs485.rec_clear(1);
       rs485.print(0, MESS_NL "RS485-1 test");
       delay(200);
       rs485.print(1, MESS_NL "RS485-2 test");
+      delay(200);
+
+      if (rs485.rec_len(0) > 0){
+        //if (rs485.rec_buff_get(0) == 'R'){
+          mess.print(MESS_NL "RS485-1 rec:", rs485.rxbase(0));
+          if (rs485.rec_len(1) > 0){
+            //if (rs485.rec_buff_get(1) == 'R'){
+              mess.print(MESS_NL "RS485-2 rec:", rs485.rxbase(1));
+              leds.blink(STATUS_LED, 800);
+           // }
+          }
+       // }
+      }
     }
 
     if (ios.iread_click(0) > 0){

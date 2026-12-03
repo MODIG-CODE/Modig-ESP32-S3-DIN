@@ -114,6 +114,24 @@ void ProMess::print(const char* mess, String stxt, uint32_t mask){
     }
 }
 
+void ProMess::print(const char* mess, ProBuff* src_buff, uint32_t mask){
+    if ((ProMess::ena_mask_ & mask) > 0){
+        if (xSemaphoreTake(messMutex, portMAX_DELAY)){
+            ProMess::buff_->text_add(mess);
+            uint8_t c;
+            while (1){
+                if (src_buff->data_xget(&c)){
+                    ProMess::buff_->add(c);
+                } else {
+                    break;
+                }
+            }
+            //ProMess::buff_->add((uint8_t)0);
+            xSemaphoreGive(messMutex);
+        }
+    }
+}
+
 void ProMess::print(const char* mess, int32_t val, uint32_t mask){
     if ((ProMess::ena_mask_ & mask) > 0){
         if (xSemaphoreTake(messMutex, portMAX_DELAY)){

@@ -44,11 +44,11 @@ uint32_t RsBus::begin(uint32_t bus, uint32_t baud, uint32_t rx_pin, uint32_t tx_
 }
 
 ProBuff* RsBus::rxbase(uint32_t bus){
-    return RsBus::rbuff_[bus];
+    return (ProBuff*)RsBus::rbuff_[bus];
 }
 
 ProBuff* RsBus::txbase(uint32_t bus){
-    return RsBus::buff_[bus];
+    return (ProBuff*)RsBus::buff_[bus];
 }
 
 void RsBus::rsbusTask(void* obj){
@@ -89,6 +89,29 @@ void RsBus::rsbusTask(void* obj){
         }
         vTaskDelay(RSBUS_TASK_DELAY / portTICK_PERIOD_MS);
     }
+}
+
+//-----------------------------------------------------------------------------------
+void RsBus::rec_clear(uint32_t bus){
+    if (bus < RSBUS_BUSES){
+        RsBus::rbuff_[bus]->clear();
+    }
+}
+
+//-----------------------------------------------------------------------------------
+uint32_t RsBus::rec_len(uint32_t bus){
+    if (bus < RSBUS_BUSES){
+        return RsBus::rbuff_[bus]->fill_get();
+    }
+    return 0;
+}
+
+//-----------------------------------------------------------------------------------
+uint8_t RsBus::rec_buff_get(uint32_t bus){
+    if (bus < RSBUS_BUSES){
+        return RsBus::rbuff_[bus]->data_get();
+    }
+    return (uint8_t)0;
 }
 
 //-----------------------------------------------------------------------------------
